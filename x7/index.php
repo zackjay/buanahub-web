@@ -127,7 +127,8 @@ if ($op === 'poll' || $op === 'resp') {
         out(200, 'OK');
     }
 
-    $end = microtime(true) + WAIT;
+    $wait = isset($_GET['w']) ? max(0, min(WAIT, (int)$_GET['w'])) : WAIT;
+    $end = microtime(true) + $wait;
     do {
         foreach (glob("$dir/q_*") ?: [] as $q) {
             $id = substr(basename($q), 2);
