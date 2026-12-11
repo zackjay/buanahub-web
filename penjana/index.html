@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penjana dokumen BuanaHub</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Susun atur: satu lajur 760px, tiga langkah bernombor dari atas ke bawah; kuning kunyit hanya untuk tindakan utama. */
+:root{--kertas:#F2F5F0;--permukaan:#FFFFFF;--dakwat:#10201C;--redup:#52635C;--garis:#CAD4CC;--hijau:#0D5A4D;--hijau-atas:#F2F5F0;--kunyit:#EBA900;--kunyit-atas:#1E1700;--tanda:#0D5A4D;--bahaya:#A3341F;--paparan:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--badan:"Public Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--kertas:#0C1513;--permukaan:#13201D;--dakwat:#E8EFE9;--redup:#9AABA3;--garis:#273833;--hijau:#1B7A69;--kunyit:#F2B933;--tanda:#F2B933;--bahaya:#F0907C}}
+:root[data-theme="dark"]{color-scheme:dark;--kertas:#0C1513;--permukaan:#13201D;--dakwat:#E8EFE9;--redup:#9AABA3;--garis:#273833;--hijau:#1B7A69;--kunyit:#F2B933;--tanda:#F2B933;--bahaya:#F0907C}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--kertas);color:var(--dakwat);font:400 1rem/1.6 var(--badan);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--paparan);text-wrap:balance;margin:0;letter-spacing:-.015em}
+p{margin:0}
+.balut{max-width:760px;margin:0 auto;padding:0 18px}
+.mono{font:400 .78rem/1.5 var(--mono);color:var(--redup)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:8px;font:600 1rem/1 var(--badan);border:1.5px solid var(--dakwat);background:transparent;color:var(--dakwat);cursor:pointer}
+.btn-utama{background:var(--kunyit);border-color:var(--kunyit);color:var(--kunyit-atas)}
+.btn[disabled]{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--kunyit);outline-offset:2px;border-radius:4px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.kepala{padding:22px 0 26px}
+.jenama{font:800 1.2rem/1 var(--paparan);letter-spacing:-.03em}
+.jenama span{color:var(--tanda)}
+.kepala h1{font-size:clamp(1.9rem,7vw,2.8rem);line-height:1.02;font-weight:800;letter-spacing:-.03em;margin:18px 0 10px}
+.kepala p{color:var(--redup);max-width:58ch}
+.notis{margin-top:16px;padding:10px 14px;border:1px dashed var(--garis);border-radius:8px}
+</style>
+<header class="balut kepala">
+  <a class="jenama" href="../" style="text-decoration:none;color:inherit">Buana<span>Hub</span></a>
+  <h1>Dokumen perniagaan anda, siap dalam beberapa minit</h1>
+  <p>Jawab beberapa soalan tentang perniagaan anda. AI menulis dokumen lengkap mengikut templat BuanaHub, tanpa mereka angka atau fakta yang anda tidak berikan.</p>
+  <p class="mono notis">Laman ujian, bukan untuk umum. Penjanaan memerlukan kod ujian. Harga cadangan untuk laman sebenar: RM15 setiap dokumen.</p>
+</header>
+
+<style>
+.langkah{padding:26px 0;border-top:1px solid var(--garis)}
+.langkah>.balut>h2{display:flex;align-items:baseline;gap:12px;font-size:1.35rem;font-weight:700;margin-bottom:14px}
+.langkah>.balut>h2 b{font:800 1.5rem/1 var(--paparan);color:var(--tanda);font-variant-numeric:tabular-nums}
+.pilihan{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.pilihan label{display:flex;flex-direction:column;gap:4px;padding:14px;border:1.5px solid var(--garis);border-radius:10px;background:var(--permukaan);cursor:pointer;min-width:0}
+.pilihan label:has(input:checked){border-color:var(--hijau);box-shadow:4px 4px 0 var(--hijau)}
+.pilihan input{position:absolute;opacity:0;pointer-events:none}
+.pilihan label:has(input:focus-visible){outline:3px solid var(--kunyit);outline-offset:2px}
+.pilihan strong{font:600 1rem/1.3 var(--badan)}
+.pilihan span{font-size:.88rem;color:var(--redup)}
+</style>
+<main>
+<section class="langkah" aria-labelledby="t1">
+  <div class="balut">
+    <h2 id="t1"><b>01</b>Pilih dokumen</h2>
+    <div class="pilihan" id="pilihan-dokumen" role="radiogroup" aria-labelledby="t1"></div>
+  </div>
+</section>
+
+<style>
+.borang{display:grid;gap:16px}
+.medan{display:flex;flex-direction:column;gap:5px;min-width:0}
+.medan label{font:600 .95rem/1.3 var(--badan)}
+.medan small{font-size:.84rem;color:var(--redup)}
+.medan input,.medan textarea,.medan select{width:100%;font:400 1rem/1.45 var(--badan);color:var(--dakwat);background:var(--permukaan);border:1.5px solid var(--garis);border-radius:8px;padding:11px 12px}
+.medan textarea{min-height:84px;resize:vertical}
+.bar-contoh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;padding:10px 14px;border-radius:8px;background:var(--hijau);color:var(--hijau-atas);font-size:.9rem}
+.bar-contoh button{font:600 .88rem/1 var(--badan);min-height:36px;padding:0 12px;border-radius:6px;border:1.5px solid var(--hijau-atas);background:transparent;color:var(--hijau-atas);cursor:pointer}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+</style>
+<section class="langkah" aria-labelledby="t2">
+  <div class="balut">
+    <h2 id="t2"><b>02</b>Ceritakan tentang perniagaan anda</h2>
+    <div class="bar-contoh" id="bar-contoh">
+      <span>Borang diisi dengan data contoh (perniagaan rekaan). Gantikan dengan maklumat anda.</span>
+      <button type="button" id="kosongkan">Kosongkan borang</button>
+    </div>
+    <form class="borang" id="borang" novalidate></form>
+  </div>
+</section>
+
+<style>
+.jana-baris{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.status{font-size:.92rem;color:var(--redup);min-height:1.5em}
+.status.ralat{color:var(--bahaya)}
+.hasil{margin-top:18px;background:var(--permukaan);border:1px solid var(--garis);border-radius:12px;padding:22px 20px;min-width:0}
+.hasil-kosong{color:var(--redup);font-size:.95rem}
+.alat{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.alat .btn{min-height:42px;font-size:.92rem;padding:0 14px}
+.dok{overflow-wrap:anywhere}
+.dok h1{font-size:1.6rem;line-height:1.15;margin:0 0 12px}
+.dok h2{font-size:1.2rem;margin:26px 0 8px;padding-top:14px;border-top:1px solid var(--garis)}
+.dok h3{font-size:1.02rem;margin:18px 0 6px}
+.dok p{margin:0 0 10px}
+.dok ul,.dok ol{margin:0 0 12px;padding-left:22px}
+.dok li{margin-bottom:4px}
+.dok blockquote{margin:0 0 12px;padding:8px 14px;border-left:3px solid var(--kunyit);color:var(--redup)}
+.dok hr{border:0;border-top:1px solid var(--garis);margin:18px 0}
+.dok .jadual{overflow-x:auto;margin:0 0 14px}
+.dok table{border-collapse:collapse;font-size:.9rem;min-width:100%}
+.dok th,.dok td{border:1px solid var(--garis);padding:7px 10px;text-align:left;vertical-align:top}
+.dok th{background:var(--kertas);font-weight:600}
+.dok code{font:400 .88em var(--mono)}
+.arahan-kotak{margin-top:14px}
+.arahan-kotak textarea{width:100%;min-height:180px;font:400 .8rem/1.5 var(--mono);color:var(--dakwat);background:var(--kertas);border:1px solid var(--garis);border-radius:8px;padding:12px}
+</style>
+<section class="langkah" id="l3" aria-labelledby="t3">
+  <div class="balut">
+    <h2 id="t3"><b>03</b>Jana dokumen</h2>
+    <div class="dua" id="tetapan" style="margin-bottom:16px">
+      <div class="medan">
+        <label for="bahasa">Bahasa dokumen</label>
+        <select id="bahasa"><option value="Bahasa Melayu">Bahasa Melayu</option></select>
+      </div>
+      <div class="medan">
+        <label for="kod">Kod ujian</label>
+        <input type="text" id="kod" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80">
+        <small>Diberikan oleh pemilik laman.</small>
+      </div>
+    </div>
+    <div class="jana-baris">
+      <button class="btn btn-utama" type="button" id="jana">Jana dokumen</button>
+      <button class="btn" type="button" id="henti" hidden>Hentikan</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="hasil" id="hasil">
+      <p class="hasil-kosong" id="hasil-kosong">Dokumen anda akan muncul di sini. Maklumat yang anda tidak berikan akan ditanda [PERLU DIISI] supaya anda tahu apa yang perlu dilengkapkan.</p>
+      <article class="dok" id="dok" hidden></article>
+    </div>
+    <div class="alat" id="alat" hidden>
+      <button class="btn" type="button" id="salin">Salin teks</button>
+      <button class="btn" type="button" id="muat-doc">Muat turun Word</button>
+      <button class="btn" type="button" id="muat-md">Muat turun .md</button>
+      <button class="btn" type="button" id="cetak">Cetak atau simpan PDF</button>
+    </div>
+    <div class="arahan-kotak" id="arahan-kotak" hidden>
+      <p class="status">Kunci API belum dipasang pada pelayan, jadi dokumen belum boleh dijana di sini. Sementara itu, salin arahan di bawah dan tampal ke dalam mana-mana AI untuk melihat hasilnya.</p>
+      <label class="mono" for="arahan-teks">Arahan lengkap</label>
+      <textarea id="arahan-teks" readonly></textarea>
+      <div class="alat"><button class="btn" type="button" id="salin-arahan">Salin arahan</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+@media print{.kepala,.langkah:not(#l3),.kaki,#t3,#tetapan,.jana-baris,.status,.alat,.arahan-kotak{display:none!important}.langkah{border:0;padding:0}.hasil{border:0;padding:0;margin:0}body{background:#fff;color:#000}}
+.kaki{padding:26px 0 48px;border-top:1px solid var(--garis);font-size:.86rem;color:var(--redup)}
+</style>
+<footer class="kaki"><div class="balut"><p>Dokumen yang dijana ialah draf. Semak setiap fakta dan angka sebelum menggunakannya. Ini bukan nasihat undang-undang, cukai atau kewangan.</p></div></footer>
+
+<script>
+"use strict";
+// Laman ujian: borang dilukis daripada dokumen.json; dokumen dijana oleh ../api/jana.php.
+const KUNCI = "bh-penjana-ujian-v1";
+let SKEMA = null;
+let dokSemasa = "pelan";
+let nilai = {};
+let contohAktif = true;
+let teksHasil = "";
+let pengawal = null;
+let jam = null;
+
+const $ = (id) => document.getElementById(id);
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function simpan(){ try{ localStorage.setItem(KUNCI, JSON.stringify({dokSemasa, nilai, contohAktif, kod:$("kod").value})); }catch(e){} }
+function muat(){
+  try{
+    const s = JSON.parse(localStorage.getItem(KUNCI) || "null");
+    if (s && s.nilai && SKEMA.dokumen[s.dokSemasa]) { dokSemasa = s.dokSemasa; nilai = s.nilai; contohAktif = !!s.contohAktif; $("kod").value = s.kod || ""; return; }
+  }catch(e){}
+  for (const id in SKEMA.medan) nilai[id] = SKEMA.medan[id].contoh || "";
+}
+
+// ---------------------------------------------------------------- borang
+function lukisPilihan(){
+  const kotak = $("pilihan-dokumen"); kotak.textContent = "";
+  for (const k in SKEMA.dokumen){
+    const l = document.createElement("label");
+    const r = document.createElement("input"); r.type = "radio"; r.name = "dokumen"; r.value = k; r.id = "dok-" + k; r.checked = (k === dokSemasa);
+    r.addEventListener("change", () => { dokSemasa = k; lukisBorang(); simpan(); });
+    const s = document.createElement("strong"); s.textContent = SKEMA.dokumen[k].nama;
+    const d = document.createElement("span"); d.textContent = SKEMA.dokumen[k].ringkas;
+    l.append(r, s, d); kotak.append(l);
+  }
+}
+function lukisBorang(){
+  const b = $("borang"); b.textContent = "";
+  for (const id of SKEMA.dokumen[dokSemasa].medan){
+    const m = SKEMA.medan[id];
+    const w = document.createElement("div"); w.className = "medan";
+    const l = document.createElement("label"); l.htmlFor = "m-" + id; l.textContent = m.label;
+    let el;
+    if (m.pilihan){ el = document.createElement("select"); for (const p of m.pilihan){ const o = document.createElement("option"); o.value = p; o.textContent = p; el.append(o); } }
+    else if (m.panjang){ el = document.createElement("textarea"); el.rows = 3; el.maxLength = 1500; }
+    else { el = document.createElement("input"); el.type = "text"; el.maxLength = 300; }
+    el.id = "m-" + id; el.value = nilai[id] || (m.pilihan ? m.pilihan[0] : "");
+    if (m.pilihan && !nilai[id]) nilai[id] = el.value;
+    el.addEventListener("input", () => { nilai[id] = el.value; simpan(); });
+    w.append(l, el);
+    if (m.bantuan){ const sm = document.createElement("small"); sm.textContent = m.bantuan; w.append(sm); }
+    b.append(w);
+  }
+  $("bar-contoh").hidden = !contohAktif;
+}
+$("kosongkan").addEventListener("click", () => {
+  for (const id in SKEMA.medan) nilai[id] = "";
+  contohAktif = false; lukisBorang(); simpan();
+  const pertama = $("borang").querySelector("input,textarea"); if (pertama) pertama.focus();
+});
+$("kod").addEventListener("input", simpan);
+
+// ---------------------------------------------------------------- markdown -> HTML (teks dilepaskan dahulu)
+function sebaris(t){
+  return esc(t)
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+function selJadual(b){ let s = b.trim(); if (s.startsWith("|")) s = s.slice(1); if (s.endsWith("|")) s = s.slice(0,-1); return s.split("|").map(x => x.trim()); }
+function mdKeHtml(md){
+  const baris = md.replace(/\r/g,"").split("\n"); const k = []; let i = 0;
+  while (i < baris.length){
+    const b = baris[i];
+    if (!b.trim()){ i++; continue; }
+    let m;
+    if ((m = b.match(/^(#{1,4})\s+(.*)$/))){ const t = Math.min(m[1].length, 3); k.push("<h"+t+">"+sebaris(m[2])+"</h"+t+">"); i++; continue; }
+    if (/^\s*(-{3,}|\*{3,})\s*$/.test(b)){ k.push("<hr>"); i++; continue; }
+    if (/^\s*\|/.test(b) && i+1 < baris.length && /^\s*\|?\s*:?-{2,}/.test(baris[i+1])){
+      const kepala = selJadual(b); i += 2; const badan = [];
+      while (i < baris.length && /^\s*\|/.test(baris[i])){ badan.push(selJadual(baris[i])); i++; }
+      k.push('<div class="jadual"><table><thead><tr>' + kepala.map(c => "<th>"+sebaris(c)+"</th>").join("") + "</tr></thead><tbody>"
+        + badan.map(r => "<tr>" + r.map(c => "<td>"+sebaris(c)+"</td>").join("") + "</tr>").join("") + "</tbody></table></div>");
+      continue;
+    }
+    if (/^\s*>/.test(b)){ const q = []; while (i < baris.length && /^\s*>/.test(baris[i])){ q.push(baris[i].replace(/^\s*>\s?/,"")); i++; } k.push("<blockquote>"+sebaris(q.join(" "))+"</blockquote>"); continue; }
+    if (/^\s*[-*]\s+/.test(b)){ const li = []; while (i < baris.length && /^\s*[-*]\s+/.test(baris[i])){ let t = baris[i].replace(/^\s*[-*]\s+/,""); t = t.replace(/^\[ \]\s*/,"\u2610 ").replace(/^\[[xX]\]\s*/,"\u2611 "); li.push("<li>"+sebaris(t)+"</li>"); i++; } k.push("<ul>"+li.join("")+"</ul>"); continue; }
+    if (/^\s*\d+[.)]\s+/.test(b)){ const li = []; while (i < baris.length && /^\s*\d+[.)]\s+/.test(baris[i])){ li.push("<li>"+sebaris(baris[i].replace(/^\s*\d+[.)]\s+/,""))+"</li>"); i++; } k.push("<ol>"+li.join("")+"</ol>"); continue; }
+    const p = [];
+    while (i < baris.length && baris[i].trim() && !/^(#{1,4}\s|\s*[-*]\s+|\s*\d+[.)]\s+|\s*>|\s*\|)/.test(baris[i])){ p.push(baris[i].trim()); i++; }
+    if (!p.length){ p.push(b.trim()); i++; }
+    k.push("<p>"+sebaris(p.join(" "))+"</p>");
+  }
+  return k.join("\n");
+}
+
+// ---------------------------------------------------------------- jana
+function setStatus(t, ralat){ const s = $("status"); s.textContent = t; s.classList.toggle("ralat", !!ralat); }
+function tunjukHasil(md){ teksHasil = md; $("hasil-kosong").hidden = true; const d = $("dok"); d.hidden = false; d.innerHTML = mdKeHtml(md); }
+function tamatJam(){ if (jam){ clearInterval(jam); jam = null; } }
+
+$("jana").addEventListener("click", async () => {
+  if (!(nilai.nama || "").trim()){ setStatus("Isi nama perniagaan dahulu.", true); const el = $("m-nama"); if (el) el.focus(); return; }
+  $("jana").disabled = true; $("arahan-kotak").hidden = true; $("alat").hidden = true; $("henti").hidden = false;
+  pengawal = new AbortController();
+  const mula = Date.now();
+  setStatus("Menulis dokumen. Ini biasanya mengambil 30 hingga 90 saat.");
+  jam = setInterval(() => setStatus("Menulis dokumen. " + Math.round((Date.now() - mula) / 1000) + " saat berlalu. Jangan tutup halaman ini."), 1000);
+  try{
+    const r = await fetch("../api/jana.php", { method:"POST", headers:{"Content-Type":"application/json"}, signal:pengawal.signal,
+      body: JSON.stringify({ dokumen:dokSemasa, bahasa:$("bahasa").value, kod:$("kod").value.trim(), nilai }) });
+    let j = null; try{ j = await r.json(); }catch(e){}
+    tamatJam();
+    if (!j){ setStatus("Pelayan memulangkan jawapan yang tidak dapat dibaca (status " + r.status + "). Jika ini berlaku selepas menunggu lama, pelayan mungkin kehabisan masa.", true); return; }
+    if (j.ok){
+      tunjukHasil(j.teks);
+      setStatus(j.terpotong ? "Dokumen terpotong kerana terlalu panjang. Ringkaskan maklumat dan cuba lagi." : "Siap. Semak bahagian bertanda [PERLU DIISI].", !!j.terpotong);
+      $("alat").hidden = false; return;
+    }
+    if (j.kod === "belum_dikonfigurasi"){
+      setStatus("");
+      $("arahan-teks").value = j.arahan || ""; $("arahan-kotak").hidden = false; return;
+    }
+    if (j.kod === "kod_salah"){ setStatus("Kod ujian tidak sah. Semak kod, kemudian cuba lagi.", true); $("kod").focus(); return; }
+    setStatus(j.mesej || "Penjanaan gagal. Cuba lagi.", true);
+  }catch(e){
+    tamatJam();
+    setStatus(pengawal && pengawal.signal.aborted ? "Dihentikan." : "Tidak dapat menghubungi pelayan. Semak sambungan internet, kemudian cuba lagi.", !(pengawal && pengawal.signal.aborted));
+  }finally{ tamatJam(); $("jana").disabled = false; $("henti").hidden = true; pengawal = null; }
+});
+$("henti").addEventListener("click", () => { if (pengawal) pengawal.abort(); });
+
+// ---------------------------------------------------------------- salin, muat turun, cetak
+async function salin(teks, butang){
+  const asal = butang.textContent;
+  try{ await navigator.clipboard.writeText(teks); butang.textContent = "Disalin"; }
+  catch(e){ butang.textContent = "Tidak dapat menyalin"; }
+  setTimeout(() => { butang.textContent = asal; }, 1800);
+}
+$("salin").addEventListener("click", () => salin(teksHasil, $("salin")));
+$("salin-arahan").addEventListener("click", () => salin($("arahan-teks").value, $("salin-arahan")));
+
+function namaFail(akhiran){
+  const asas = ((nilai.nama || "dokumen") + " " + SKEMA.dokumen[dokSemasa].nama).normalize("NFKD").replace(/[^\w\s-]/g,"").trim().replace(/\s+/g,"-").toLowerCase().slice(0,80);
+  return (asas || "dokumen") + "." + akhiran;
+}
+function muatTurun(nama, kandungan, jenis){
+  const url = URL.createObjectURL(new Blob([kandungan], {type: jenis}));
+  const a = document.createElement("a"); a.href = url; a.download = nama; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+$("muat-md").addEventListener("click", () => muatTurun(namaFail("md"), teksHasil, "text/markdown;charset=utf-8"));
+$("muat-doc").addEventListener("click", () => {
+  const tajuk = esc(SKEMA.dokumen[dokSemasa].nama + " - " + (nilai.nama || ""));
+  const halaman = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="ms"><head><meta charset="utf-8"><title>' + tajuk + '</title><style>'
+    + 'body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;color:#111}'
+    + 'h1{font-size:20pt}h2{font-size:14pt;margin-top:18pt}h3{font-size:12pt}'
+    + 'table{border-collapse:collapse;width:100%}th,td{border:1px solid #888;padding:4pt 6pt;text-align:left;vertical-align:top}th{background:#eeeeee}'
+    + '</style></head><body>' + mdKeHtml(teksHasil) + '</body></html>';
+  muatTurun(namaFail("doc"), "\ufeff" + halaman, "application/msword");
+});
+$("cetak").addEventListener("click", () => window.print());
+
+// ---------------------------------------------------------------- mula
+(async function mula(){
+  try{
+    const r = await fetch("dokumen.json", {cache:"no-cache"});
+    SKEMA = await r.json();
+  }catch(e){ setStatus("Borang tidak dapat dimuatkan. Muat semula halaman.", true); return; }
+  const pb = $("bahasa"); pb.textContent = "";
+  for (const b of SKEMA.bahasa){ const o = document.createElement("option"); o.value = b; o.textContent = b; pb.append(o); }
+  muat(); lukisPilihan(); lukisBorang();
+})();
+</script>
+</body>
+</html>

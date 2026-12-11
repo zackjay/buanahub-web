@@ -1,0 +1,4 @@
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+RedirectMatch 404 /\.git
